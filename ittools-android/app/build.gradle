@@ -15,6 +15,6 @@ android {
 chaquopy {
     defaultConfig {
         version '3.11'
-        pip { install 'paramiko==4.0.0' }
+        pip { install 'paramiko==2.12.0' }
     }
 }
