@@ -1,0 +1,35 @@
+name: Build Android TV Box APK
+on:
+  push:
+    branches: [ android-tv-box-v1 ]
+    paths:
+      - 'android-tv-box/**'
+      - '.github/workflows/build-android-tv-box.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android-tv-box
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Build APK
+        run: gradle assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AndroidTVBox-v1.0-debug
+          path: android-tv-box/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
